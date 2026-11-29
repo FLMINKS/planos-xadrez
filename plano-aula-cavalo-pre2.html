@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano de Aula de Xadrez — Movimentação do Cavalo (Pré-II)</title>
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-alt: #263449;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --sq-light: #e2e8f0;
+      --sq-dark: #3b82f6;
+      --sq-highlight: rgba(250, 204, 21, 0.72);
+      --sq-jump: rgba(56, 189, 248, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-title {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background-color: var(--accent-dark);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    button.active-edit {
+      background-color: #eab308;
+      color: #0f172a;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent-dark);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      background: var(--bg-card-alt);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .meta-item strong {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin: 26px 0 12px 0;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: #e0f2fe;
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .stage-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    blockquote {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin: 12px 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Chessboard Diagram Section */
+    .diagrams-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .diagram-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .diagram-box h4 {
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .diagram-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .chessboard {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 12px auto;
+      border: 2px solid var(--accent-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .square {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      user-select: none;
+      position: relative;
+    }
+
+    .square.light {
+      background-color: var(--sq-light);
+      color: #0f172a;
+    }
+
+    .square.dark {
+      background-color: var(--sq-dark);
+      color: #0f172a;
+    }
+
+    .square.target::after {
+      content: "";
+      width: 42%;
+      height: 42%;
+      background-color: #facc15;
+      border: 2px solid #854d0e;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .square.jump {
+      box-shadow: inset 0 0 0 3px #facc15;
+    }
+
+    .lichess-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 12px;
+      background: var(--bg-card-alt);
+      color: var(--accent);
+      border: 1px solid var(--accent-dark);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .lichess-btn:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #eab308;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+      }
+      .toolbar, .lichess-btn {
+        display: none !important;
+      }
+      .container {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none;
+        box-shadow: none;
+        padding: 10px;
+        max-width: 100%;
+      }
+      .meta-grid, .stage-card, .diagram-box, blockquote {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      h1, h2, h3, h4, .meta-item strong {
+        color: #0f172a !important;
+      }
+      .badge {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8;
+      }
+      .square.light {
+        background-color: #ffffff !important;
+        border: 0.5px solid #cbd5e1;
+      }
+      .square.dark {
+        background-color: #94a3b8 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span class="toolbar-title">♟️ Plano de Aula — Xadrez Escolar (Concórdia–SC)</span>
+    <div class="toolbar-actions">
+      <button id="editBtn" onclick="toggleEdit()">✏️ Ativar Edição</button>
+      <button onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <main class="container" id="lessonPlan">
+    <header>
+      <h1>Plano de Aula: Movimentação do Cavalo</h1>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Turma:</strong> Pré-II (Educação Infantil)</div>
+        <div class="meta-item"><strong>Duração:</strong> 45 minutos (1 aula)</div>
+        <div class="meta-item"><strong>Tema:</strong> O Cavalo e o salto em "L"</div>
+        <div class="meta-item"><strong>Fonte:</strong> Apostila Municipal de Xadrez</div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Objetivos de Aprendizagem</h2>
+      <ul>
+        <li>Identificar o <strong>Cavalo</strong> entre as peças do jogo de xadrez e reconhecer seu formato.</li>
+        <li>Compreender que o Cavalo se movimenta em formato da letra <strong>"L"</strong> e é a única peça que pode saltar (pular) sobre outras peças.</li>
+        <li>Vivenciar o movimento em "L" por meio do próprio corpo (lateralidade, coordenação motora ampla e ritmo) e em atividades lúdicas/artísticas.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Recursos Necessários</h2>
+      <ul>
+        <li>Tabuleiro magnético ou gigante e peças físicas de xadrez (com destaque para os Cavalos).</li>
+        <li>Caixa de som/projetor para reproduzir a música do Cavalo (opcional).</li>
+        <li>Arcos (bambolês) ou fitas/giz no chão para demarcar casas em formato de "L".</li>
+        <li>Folha de atividade do Pré-II (págs. 27–28 da Apostila: desenho do Cavalo e sílabas) e materiais para colagem/pintura (lã para a crina, lápis de cor, tesoura sem ponta e cola).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Desenvolvimento da Aula (45 minutos)</h2>
+
+      <div class="stage-card">
+        <span class="badge">Etapa 1 • 10 minutos • Fonte: Apostila (Pré-I, p. 33 e Pré-II, p. 27)</span>
+        <h3>Acolhida, Música e Apresentação da Peça</h3>
+        <ul>
+          <li><strong>Roda de conversa:</strong> Apresentar o Cavalo no tabuleiro magnético ou gigante. Explicar de forma lúdica que ele é o único guerreiro do tabuleiro que consegue <strong>pular</strong> por cima das outras peças, fazendo sempre o caminho da letra <strong>"L"</strong>.</li>
+          <li><strong>Música do Cavalo:</strong> Cantar e gesticular com a turma (<a href="https://www.instagram.com/reel/Cy8NEj4uvt6/?igsh=bGd4amllcHhzaG1i" target="_blank" rel="noopener">ouvir referência</a>):</li>
+        </ul>
+        <blockquote>
+          "O cavalo, o cavalo / É amigo, é amigo / Do cavalheiro, do cavalheiro / O trovão, o trovão / Anda em L, anda em L / Pode pular, pode pular / E no final do L, no final do L / Capturar, capturar."
+        </blockquote>
+      </div>
+
+      <div class="stage-card">
+        <span class="badge">Etapa 2 • 15 minutos • Fonte: Apostila (Adaptado do 1º Ano, ativ. 4, p. 47)</span>
+        <h3>Vivência Corporal — Pulo do Cavalo nos Arcos</h3>
+        <ul>
+          <li><strong>Organização:</strong> Dispor vários arcos (bambolês) no chão da sala ou no pátio formando trajetos em formato de <strong>"L"</strong> (ex.: 2 arcos à frente e 1 para o lado, alternando direita e esquerda).</li>
+          <li><strong>Execução:</strong> As crianças saltam dentro dos arcos fazendo o trajeto em "L" (com os dois pés juntos ou com um pé só). A cada salto nos três arcos do "L", a turma fala em voz alta as sílabas: <strong>"CA - VA - LO"</strong>.</li>
+          <li><strong>Variação lúdica:</strong> Colocar uma peça ou brinquedo no último arco do "L" para a criança "capturar" ao final do salto.</li>
+        </ul>
+      </div>
+
+      <div class="stage-card">
+        <span class="badge">Etapa 3 • 15 minutos • Fonte: Apostila (Pré-II, págs. 27–28 e Pré-I, p. 33)</span>
+        <h3>Registro Lúdico e Coordenação Motora Fina</h3>
+        <ul>
+          <li><strong>Traçado e Pintura:</strong> Mostrar no tabuleiro a seta indicando o caminho em "L" do Cavalo. Na folha da apostila do Pré-II (pág. 27), auxiliar as crianças a colorirem o caminho do Cavalo.</li>
+          <li><strong>Textura na Crina:</strong> Disponibilizar pedaços de lã ou papel picado para colarem na crina do Cavalo.</li>
+          <li><strong>Sílabas e Recorte (pág. 28):</strong> Com mediação do professor, trabalhar a palavra <strong>CA-VA-LO</strong>, auxiliando no recorte e colagem das sílabas/figuras correspondentes.</li>
+        </ul>
+      </div>
+
+      <div class="stage-card">
+        <span class="badge">Etapa 4 • 5 minutos • Fonte: Apostila (Pré-II, p. 32)</span>
+        <h3>Exploração Livre e Encerramento</h3>
+        <ul>
+          <li>Entregar conjuntos de peças de xadrez para que as crianças manuseiem livremente, separem os Cavalos e demonstrem aos colegas como ele "pula" em L sobre outras peças.</li>
+          <li>Encerrar cantando novamente o refrão da música do Cavalo enquanto guardam o material.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Diagramas de Apoio Visual (Projetor / Lousa Digital)</h2>
+      <div class="diagrams-wrapper">
+        <div class="diagram-box">
+          <h4>Os 8 Saltos em "L" do Cavalo</h4>
+          <p>O Cavalo no centro pode alcançar qualquer uma das 8 casas marcadas em amarelo.</p>
+          <div class="chessboard" data-fen="8/8/8/8/3N4/8/8/8" data-targets="c6,e6,f5,f3,e2,c2,b3,b5"></div>
+          <a class="lichess-btn" href="https://lichess.org/editor/8/8/8/8/3N4/8/8/8_w_-_-_0_1?color=white" target="_blank" rel="noopener">Abrir no Lichess Editor</a>
+        </div>
+
+        <div class="diagram-box">
+          <h4>O Cavalo Pode Pular Peças!</h4>
+          <p>Mesmo cercado por peões, o Cavalo salta por cima deles para capturar a estrela/peça no final do "L".</p>
+          <div class="chessboard" data-fen="8/8/4p3/2PPP3/2PNP3/2PPP3/8/8" data-targets="e6"></div>
+          <a class="lichess-btn" href="https://lichess.org/editor/8/8/4p3/2PPP3/2PNP3/2PPP3/8/8_w_-_-_0_1?color=white" target="_blank" rel="noopener">Abrir no Lichess Editor</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Avaliação</h2>
+      <p>Observação direta durante a aula, verificando se a criança identifica visualmente o Cavalo, reproduz o trajeto em "L" com o corpo nos arcos ao ritmo de "CA-VA-LO" e participa das atividades de pintura, colagem e manuseio das peças.</p>
+    </section>
+  </main>
+
+  <script>
+    const pieceSymbols = {
+      'P': '♙', 'N': '♘', 'B': '♗', 'R': '♖', 'Q': '♕', 'K': '♔',
+      'p': '♟', 'n': '♞', 'b': '♝', 'r': '♜', 'q': '♛', 'k': '♚'
+    };
+
+    const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+    function renderBoards() {
+      document.querySelectorAll('.chessboard').forEach(board => {
+        const fen = board.getAttribute('data-fen').split(' ')[0];
+        const targets = (board.getAttribute('data-targets') || '').split(',').map(s => s.trim());
+        const rows = fen.split('/');
+        board.innerHTML = '';
+
+        for (let r = 0; r < 8; r++) {
+          let colIndex = 0;
+          const rank = 8 - r;
+          for (const char of rows[r]) {
+            if (!isNaN(char)) {
+              const emptyCount = parseInt(char, 10);
+              for (let i = 0; i < emptyCount; i++) {
+                createSquare(board, r, colIndex, '', targets, files[colIndex] + rank);
+                colIndex++;
+              }
+            } else {
+              createSquare(board, r, colIndex, pieceSymbols[char] || '', targets, files[colIndex] + rank);
+              colIndex++;
+            }
+          }
+        }
+      });
+    }
+
+    function createSquare(board, row, col, piece, targets, coord) {
+      const sq = document.createElement('div');
+      const isLight = (row + col) % 2 === 0;
+      sq.className = 'square ' + (isLight ? 'light' : 'dark');
+      if (targets.includes(coord)) {
+        if (piece) {
+          sq.classList.add('jump');
+        } else {
+          sq.classList.add('target');
+        }
+      }
+      sq.textContent = piece;
+      sq.title = coord;
+      board.appendChild(sq);
+    }
+
+    let isEditing = false;
+    function toggleEdit() {
+      isEditing = !isEditing;
+      const container = document.getElementById('lessonPlan');
+      const btn = document.getElementById('editBtn');
+      container.contentEditable = isEditing;
+      if (isEditing) {
+        btn.textContent = '💾 Concluir Edição';
+        btn.classList.add('active-edit');
+      } else {
+        btn.textContent = '✏️ Ativar Edição';
+        btn.classList.remove('active-edit');
+      }
+    }
+
+    renderBoards();
+  </script>
+</body>
+</html>
