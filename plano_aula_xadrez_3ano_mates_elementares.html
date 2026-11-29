@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano de Aula — Mates Elementares (3º Ano | 45 min)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --light-sq: #dbeafe;
+      --dark-sq: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    .toolbar {
+      max-width: 1040px;
+      margin: 0 auto 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .toolbar-info strong {
+      color: var(--accent);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    button.active-edit {
+      background: #f59e0b;
+      color: #1c1917;
+      border-color: #f59e0b;
+    }
+
+    .document {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .doc-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .doc-header h1 {
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .objective-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .step-header h2 {
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .time-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .source-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .boards-section {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .board-card h3 {
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .board-wrapper {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      grid-template-rows: 1fr 18px;
+      gap: 3px;
+      max-width: 260px;
+      width: 100%;
+      margin: 4px auto;
+      user-select: none;
+    }
+
+    .ranks {
+      display: grid;
+      grid-template-rows: repeat(8, 1fr);
+      align-items: center;
+      justify-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border: 1.5px solid #475569;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+
+    .sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .sq.light { background: var(--light-sq); }
+    .sq.dark { background: var(--dark-sq); }
+
+    .piece-w {
+      color: #ffffff;
+      text-shadow: 0 0 2px #0f172a, 0 1px 2px #0f172a, 1px 0 1px #0f172a, -1px 0 1px #0f172a;
+    }
+
+    .piece-b {
+      color: #0f172a;
+      text-shadow: 0 0 2px #ffffff, 0 0 1px #ffffff;
+    }
+
+    .files {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      align-items: center;
+      justify-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .board-caption {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    .fen-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: #020617;
+      padding: 5px 8px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+
+    .board-links {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .board-links a, .board-links button {
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .board-links a:hover, .board-links button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .materials-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .materials-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    /* Estilos otimizados para exportação em PDF / Impressão */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        font-size: 10.5pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar, .board-links, .fen-line {
+        display: none !important;
+      }
+
+      .document {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .doc-header {
+        border-bottom: 2px solid #1d4ed8 !important;
+        margin-bottom: 12px !important;
+        padding-bottom: 10px !important;
+      }
+
+      .doc-kicker {
+        color: #1d4ed8 !important;
+      }
+
+      .doc-header h1 {
+        color: #0f172a !important;
+        font-size: 16pt !important;
+      }
+
+      .meta-grid, .step, .materials-box {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+
+      .meta-item span, .source-tag, .ranks, .files {
+        color: #475569 !important;
+      }
+
+      .objective-box {
+        background: #eff6ff !important;
+        border-left: 4px solid #1d4ed8 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+
+      .time-pill {
+        background: #dbeafe !important;
+        color: #1e40af !important;
+        border: 1px solid #93c5fd !important;
+      }
+
+      .boards-section {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .board-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 8px !important;
+        break-inside: avoid;
+      }
+
+      .board-card h3 {
+        color: #1e40af !important;
+        font-size: 9pt !important;
+      }
+
+      .board-wrapper {
+        max-width: 165px !important;
+      }
+
+      .sq {
+        font-size: 12pt !important;
+      }
+
+      .board-caption {
+        color: #1e293b !important;
+        font-size: 8pt !important;
+      }
+
+      [contenteditable="true"] {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <strong>Modo Professor:</strong> Funciona 100% offline. Clique em <em>Editar Texto</em> para ajustar qualquer trecho ou <em>Baixar PDF</em> para salvar/imprimir.
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="toggle-edit">Editar Texto</button>
+      <button type="button" id="reset-text">Restaurar Original</button>
+      <button type="button" class="primary" id="download-pdf">Baixar PDF (Salvar / Imprimir)</button>
+    </div>
+  </div>
+
+  <main class="document" id="lesson-plan">
+    <header class="doc-header">
+      <div class="doc-kicker">Rede Municipal de Ensino — Planejamento de Xadrez (Sem Uso de Papel)</div>
+      <h1 class="editable">Plano de Aula: Finalizações de Jogo — Mates Elementares</h1>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>Turma / Nível</span>
+          <strong class="editable">3º Ano — Ensino Fundamental (Consolidando)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Duração Total</span>
+          <strong class="editable">45 minutos (1 aula)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Unidade Temática</span>
+          <strong class="editable">Finalizações de Jogo (Mates Elementares)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Recurso Didático</span>
+          <strong class="editable">Tabuleiro Físico, Magnético e Projetor (Sem Papel)</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="objective-box editable">
+      <strong>Objetivo de Aprendizagem:</strong> Reconhecer a diferença entre xeque, afogamento e xeque-mate, e executar corretamente os mates elementares básicos (<strong>Rei + Dama contra Rei</strong> e <strong>Rei + Torre contra Rei</strong>) em tabuleiros físicos, desenvolvendo o raciocínio lógico e a cooperação entre as peças sem necessidade de registros impressos.
+    </section>
+
+    <!-- ETAPA 1 -->
+    <section class="step">
+      <div class="step-header">
+        <h2 class="editable">1. Aquecimento e Diagnóstico Visual</h2>
+        <span class="time-pill editable">8 min</span>
+      </div>
+      <div class="source-tag">Fonte: Apostila Oficial — 3º Ano (Xeque, Defesas do Xeque e Xeque-Mate, p. 10–11)</div>
+      <div class="editable">
+        <ul>
+          <li><strong>Dinâmica no Tabuleiro Magnético / Projetor:</strong> Apresente os 3 diagramas abaixo e pergunte à turma: <em>"O Rei preto está em xeque, em xeque-mate ou livre/afogado?"</em>.</li>
+          <li><strong>Revisão das 3 defesas do xeque:</strong> Antes de confirmar as respostas, peça que um aluno aponte no tabuleiro se o Rei pode <strong>Capturar</strong>, <strong>Fugir</strong> ou <strong>Interpor</strong>.</li>
+        </ul>
+      </div>
+      <div class="boards-section" id="warmup-boards"></div>
+    </section>
+
+    <!-- ETAPA 2 -->
+    <section class="step">
+      <div class="step-header">
+        <h2 class="editable">2. Explicação do Conceito: Técnica dos Mates Elementares</h2>
+        <span class="time-pill editable">10 min</span>
+      </div>
+      <div class="source-tag">Fonte: Apostila Oficial — 3º Ano (Finalizações de Jogo — Mates Elementares, p. 36)</div>
+      <div class="editable">
+        <p>Demonstre no tabuleiro magnético (ou gigante) a regra de ouro dos finais: <strong>uma peça sozinha não dá mate no meio do tabuleiro; é preciso empurrar o Rei adversário para a borda com ajuda do próprio Rei</strong>.</p>
+        <ol>
+          <li><strong>Mate de Rei + Dama contra Rei:</strong> A Dama corta fileiras ou colunas criando uma "cerca" (sem dar xeques desnecessários), enquanto o Rei atacante se aproxima para apoiar o golpe final na borda. <em>Alerta importante:</em> mostrar o cuidado para não deixar o Rei adversário sem casas livres sem estar em xeque (empate por afogamento).</li>
+          <li><strong>Mate de Rei + Torre contra Rei:</strong> A Torre limita o espaço do Rei adversário em linha reta e o Rei atacante avança em oposição para forçar o recuo até a última fileira/coluna.</li>
+        </ol>
+      </div>
+      <div class="boards-section" id="concept-boards"></div>
+    </section>
+
+    <!-- ETAPA 3 -->
+    <section class="step">
+      <div class="step-header">
+        <h2 class="editable">3. Atividade Prática Principal: Jogo de Mates Elementares em Duplas</h2>
+        <span class="time-pill editable">20 min</span>
+      </div>
+      <div class="source-tag">Fonte: Apostila Oficial — 3º Ano (Jogo de Mates Elementares, p. 39)</div>
+      <div class="editable">
+        <ul>
+          <li><strong>Organização:</strong> Turma dividida em duplas com tabuleiros físicos (apenas as peças do exercício ficam no tabuleiro; as demais ficam guardadas na caixa/saquinho).</li>
+          <li><strong>Rodada 1 (10 min) — Rei + Dama contra Rei:</strong> As brancas começam com Rei em <code>e1</code> e Dama em <code>d1</code>; as pretas ficam apenas com o Rei em <code>e5</code>. Quem está de brancas deve dar o xeque-mate; quem está de pretas tenta fugir para o centro ou buscar o empate por afogamento. Ao finalizar, invertem-se as cores.</li>
+          <li><strong>Rodada 2 (10 min) — Rei + Torre contra Rei:</strong> Mesma dinâmica usando Rei em <code>e1</code> e Torre em <code>a1</code> contra Rei preto em <code>e5</code>.</li>
+          <li><strong>Desafio Extra (para duplas que concluírem rápido):</strong> Avançar para o <em>Mate de Dois Bispos contra Rei</em>, conforme sequência da apostila do 3º ano.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ETAPA 4 -->
+    <section class="step">
+      <div class="step-header">
+        <h2 class="editable">4. Fechamento e Avaliação Rápida: Desafio Coletivo no Tabuleiro Magnético</h2>
+        <span class="time-pill editable">7 min</span>
+      </div>
+      <div class="source-tag">Fonte: Apostila Oficial — 3º Ano (Jogo na Sala com Tabuleiro Magnético, p. 57)</div>
+      <div class="editable">
+        <ul>
+          <li><strong>Dinâmica de Encerramento:</strong> Divida a turma em duas equipes (ex.: Fileira A vs. Fileira B).</li>
+          <li>Monte a posição de mate em 1 lance (Rei branco em <code>f6</code>, Torre branca em <code>a1</code>, Rei preto em <code>f8</code>). Cada equipe tem 45 segundos para conversar sem mexer nas peças e escolher um representante para executar o lance vencedor (<code>Ta8#</code>) no tabuleiro magnético.</li>
+          <li><strong>Verificação oral:</strong> Peça ao representante que explique por que o Rei preto não pode fugir para <code>e7</code>, <code>f7</code> ou <code>g7</code> (casas controladas pelo Rei branco em <code>f6</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="materials-box">
+      <h2>Materiais Necessários</h2>
+      <div class="editable">
+        <ul>
+          <li>1 jogo de xadrez físico completo por dupla de alunos (tabuleiro + peças).</li>
+          <li>1 tabuleiro magnético mural (ou tabuleiro gigante de chão) para demonstração coletiva.</li>
+          <li><em>(Opcional)</em> Computador/projetor com este arquivo HTML aberto offline ou acesso ao <a href="https://lichess.org/practice/checkmates/piece-checkmates-i/BJy6fEDf/dW7KIuoY" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Módulo de Mates Elementares do Lichess</a>.</li>
+          <li><strong>Observação:</strong> Aula 100% prática — não utiliza folhas impressas, lápis ou papel.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const GLYPHS = {
+      K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
+      k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"
+    };
+
+    const WARMUP_BOARDS = [
+      {
+        title: "Diagrama A — Xeque Simples",
+        fen: "3rk3/8/8/3R4/8/8/8/4K3 b - - 0 1",
+        caption: "Torre branca em d5 ataca o Rei preto em d8. Há defesa? Sim (fugir ou capturar a Torre)."
+      },
+      {
+        title: "Diagrama B — Mate do Corredor",
+        fen: "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+        caption: "Xeque-mate! A Torre em a8 ataca o Rei em g8 e os próprios peões bloqueiam a fuga."
+      },
+      {
+        title: "Diagrama C — Atenção: Afogamento!",
+        fen: "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        caption: "Empate! O Rei preto em h8 não está em xeque, mas não tem casas legais para jogar."
+      }
+    ];
+
+    const CONCEPT_BOARDS = [
+      {
+        title: "Exemplo 1 — Mate de Dama + Rei",
+        fen: "4k3/4Q3/4K3/8/8/8/8/8 b - - 0 1",
+        caption: "A Dama em e7 dá o xeque-mate protegida pelo Rei branco em e6 (mate do beijo)."
+      },
+      {
+        title: "Exemplo 2 — Mate de Torre + Rei",
+        fen: "R4k2/8/5K2/8/8/8/8/8 b - - 0 1",
+        caption: "A Torre em a8 ataca toda a 8ª fileira enquanto o Rei em f6 tira as casas de fuga."
+      }
+    ];
+
+    function parsePlacement(fen) {
+      const placement = fen.trim().split(/\s+/)[0];
+      return placement.split("/").map(row => {
+        const arr = [];
+        for (const ch of row) {
+          if (/[1-8]/.test(ch)) {
+            for (let i = 0; i < parseInt(ch, 10); i++) arr.push(null);
+          } else {
+            arr.push(ch);
+          }
+        }
+        return arr;
+      });
+    }
+
+    function lichessUrl(fen) {
+      return `https://lichess.org/analysis/standard/${fen.trim().replace(/\s+/g, "_")}`;
+    }
+
+    function renderBoards(list, containerId) {
+      const container = document.getElementById(containerId);
+      list.forEach(item => {
+        const grid = parsePlacement(item.fen);
+        const card = document.createElement("div");
+        card.className = "board-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        card.appendChild(title);
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "board-wrapper";
+
+        const ranks = document.createElement("div");
+        ranks.className = "ranks";
+        for (let r = 8; r >= 1; r--) {
+          const s = document.createElement("span");
+          s.textContent = r;
+          ranks.appendChild(s);
+        }
+
+        const board = document.createElement("div");
+        board.className = "board";
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const sq = document.createElement("div");
+            sq.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"}`;
+            const p = grid[r][c];
+            if (p) {
+              const span = document.createElement("span");
+              span.className = p === p.toUpperCase() ? "piece-w" : "piece-b";
+              span.textContent = GLYPHS[p] || p;
+              sq.appendChild(span);
+            }
+            board.appendChild(sq);
+          }
+        }
+
+        const files = document.createElement("div");
+        files.className = "files";
+        ["a", "b", "c", "d", "e", "f", "g", "h"].forEach(f => {
+          const s = document.createElement("span");
+          s.textContent = f;
+          files.appendChild(s);
+        });
+
+        wrapper.appendChild(ranks);
+        wrapper.appendChild(board);
+        wrapper.appendChild(files);
+        card.appendChild(wrapper);
+
+        const cap = document.createElement("p");
+        cap.className = "board-caption editable";
+        cap.textContent = item.caption;
+        card.appendChild(cap);
+
+        const fenLine = document.createElement("div");
+        fenLine.className = "fen-line";
+        fenLine.textContent = item.fen;
+        card.appendChild(fenLine);
+
+        const links = document.createElement("div");
+        links.className = "board-links";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copiar FEN";
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(item.fen);
+          copyBtn.textContent = "Copiada!";
+          setTimeout(() => (copyBtn.textContent = "Copiar FEN"), 1200);
+        };
+
+        const openLink = document.createElement("a");
+        openLink.href = lichessUrl(item.fen);
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = "Abrir no Lichess";
+
+        links.appendChild(copyBtn);
+        links.appendChild(openLink);
+        card.appendChild(links);
+
+        container.appendChild(card);
+      });
+    }
+
+    renderBoards(WARMUP_BOARDS, "warmup-boards");
+    renderBoards(CONCEPT_BOARDS, "concept-boards");
+
+    // Persistência local e edição direta no navegador
+    const STORAGE_KEY = "plano_xadrez_3ano_mates_v1";
+    const editBtn = document.getElementById("toggle-edit");
+    const resetBtn = document.getElementById("reset-text");
+    const pdfBtn = document.getElementById("download-pdf");
+    const planEl = document.getElementById("lesson-plan");
+    const originalHTML = planEl.innerHTML;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      planEl.innerHTML = saved;
+    }
+
+    let isEditing = false;
+
+    editBtn.addEventListener("click", () => {
+      isEditing = !isEditing;
+      document.querySelectorAll(".editable").forEach(el => {
+        el.contentEditable = isEditing ? "true" : "false";
+      });
+      if (isEditing) {
+        editBtn.textContent = "Salvar Alterações";
+        editBtn.classList.add("active-edit");
+      } else {
+        editBtn.textContent = "Editar Texto";
+        editBtn.classList.remove("active-edit");
+        localStorage.setItem(STORAGE_KEY, planEl.innerHTML);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("Deseja restaurar o texto original do plano de aula?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        planEl.innerHTML = originalHTML;
+        isEditing = false;
+        editBtn.textContent = "Editar Texto";
+        editBtn.classList.remove("active-edit");
+      }
+    });
+
+    pdfBtn.addEventListener("click", () => {
+      if (isEditing) {
+        isEditing = false;
+        document.querySelectorAll(".editable").forEach(el => (el.contentEditable = "false"));
+        editBtn.textContent = "Editar Texto";
+        editBtn.classList.remove("active-edit");
+        localStorage.setItem(STORAGE_KEY, planEl.innerHTML);
+      }
+      window.print();
+    });
+  </script>
+</body>
+</html>
